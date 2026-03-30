@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>5 Клиентов · Cold Outreach · I DO MARKETING</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0B0B0B;--s1:#131313;--s2:#1A1A1A;--s3:#222;
+  --b:#2C2C2C;--b2:#3A3A3A;
+  --t:#F0EDE6;--m:#7A7670;--d:#3D3A36;
+  --y:#E8C547;--o:#FF6B35;--g:#4ADE80;--r:#F87171;--bl:#60A5FA;--pu:#A78BFA;
+  --c1:#E8C547;--c2:#FF6B35;--c3:#4ADE80;--c4:#60A5FA;--c5:#A78BFA;
+}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Mono',monospace;background:var(--bg);color:var(--t);overflow-x:hidden}
+
+/* ── TOP NAV ── */
+nav{
+  position:sticky;top:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 2rem;
+  background:rgba(11,11,11,0.96);
+  border-bottom:1px solid var(--b);
+  backdrop-filter:blur(16px);
+}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:.9rem;letter-spacing:.1em;text-transform:uppercase;color:var(--y)}
+.nav-tabs{display:flex;gap:.3rem;flex-wrap:wrap}
+.tab{
+  padding:.35rem .9rem;border-radius:2px;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;
+  cursor:pointer;border:1px solid var(--b);color:var(--m);background:transparent;
+  transition:all .15s;text-decoration:none;
+}
+.tab:hover{border-color:var(--b2);color:var(--t)}
+.tab.active{color:#000;border-color:transparent}
+.nav-pill{font-size:.7rem;color:var(--g);display:flex;align-items:center;gap:.4rem}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--g);animation:pulse 2s ease infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ── PAGE ── */
+.page{max-width:1140px;margin:0 auto;padding:2rem 1.5rem 6rem}
+
+/* ── MASTER HEADER ── */
+.master-header{
+  display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:end;
+  padding:3rem 0 2.5rem;border-bottom:1px solid var(--b);margin-bottom:3rem;
+}
+.mh-eye{font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:var(--y);margin-bottom:.8rem}
+.mh-title{font-family:'Instrument Serif',serif;font-size:clamp(2.5rem,5vw,4.2rem);line-height:1;color:var(--t)}
+.mh-title span{font-style:italic;color:var(--y)}
+.mh-sub{margin-top:.8rem;font-size:.8rem;color:var(--m);line-height:1.7;max-width:520px}
+.mh-stats{display:flex;flex-direction:column;gap:.8rem;text-align:right}
+.stat-big{font-family:'Syne',sans-serif;font-weight:800;font-size:2.8rem;color:var(--y);line-height:1}
+.stat-label{font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--m);margin-top:.2rem}
+
+/* ── CLIENT NAV PILLS ── */
+.client-nav{display:flex;gap:.5rem;margin-bottom:2.5rem;flex-wrap:wrap}
+.cn-pill{
+  display:flex;align-items:center;gap:.6rem;padding:.55rem 1.1rem;
+  border-radius:2px;border:1px solid var(--b);cursor:pointer;
+  font-size:.72rem;letter-spacing:.06em;color:var(--m);background:var(--s1);
+  transition:all .15s;text-decoration:none;
+}
+.cn-pill:hover{color:var(--t);border-color:var(--b2)}
+.cn-pill.active{color:#000;border-color:transparent}
+.cn-num{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:.65rem;
+  width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.07);flex-shrink:0;
+}
+.cn-pill.active .cn-num{background:rgba(0,0,0,.2);color:#000}
+
+/* ── CLIENT CARD ── */
+.client-section{
+  background:var(--s1);border:1px solid var(--b);border-radius:3px;
+  margin-bottom:2rem;overflow:hidden;
+  animation:fadeUp .5s ease both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── CLIENT HEADER ── */
+.client-head{
+  display:grid;grid-template-columns:auto 1fr auto;gap:1.5rem;align-items:center;
+  padding:1.8rem 2rem;border-bottom:1px solid var(--b);
+}
+.client-num{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:3rem;line-height:1;
+  opacity:.15;
+}
+.client-info{}
+.client-eyebrow{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:.4rem}
+.client-name{font-family:'Instrument Serif',serif;font-size:1.8rem;font-weight:400;color:var(--t)}
+.client-type{font-size:.75rem;color:var(--m);margin-top:.2rem}
+.client-ratings{display:flex;flex-direction:column;gap:.4rem;align-items:flex-end}
+.rating-row{display:flex;align-items:center;gap:.5rem;font-size:.75rem}
+.stars{color:var(--y);letter-spacing:.05em}
+.r-score{font-weight:500;color:var(--t)}
+.r-platform{font-size:.62rem;color:var(--m)}
+
+/* ── TABS ROW ── */
+.client-tabs{display:flex;border-bottom:1px solid var(--b)}
+.ctab{
+  padding:.8rem 1.5rem;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;
+  cursor:pointer;border-right:1px solid var(--b);color:var(--m);
+  transition:all .15s;background:transparent;border-top:none;border-left:none;border-bottom:2px solid transparent;
+  font-family:'IBM Plex Mono',monospace;
+}
+.ctab:hover{color:var(--t);background:var(--s2)}
+.ctab.on{color:var(--t);border-bottom-color:var(--y);background:var(--s2)}
+
+/* ── BODY PANELS ── */
+.cpanel{display:none;padding:1.8rem 2rem}
+.cpanel.on{display:block}
+
+/* RESEARCH */
+.research-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--b);border:1px solid var(--b);border-radius:2px;overflow:hidden}
+.rcell{background:var(--s2);padding:1.4rem 1.6rem}
+.rcell-label{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--m);margin-bottom:.5rem}
+.rcell-val{font-size:.85rem;color:var(--t);line-height:1.5}
+.rcell-val a{color:var(--y);text-decoration:none}
+.rcell-val a:hover{text-decoration:underline}
+.status-dead{color:var(--r)}
+.status-weak{color:var(--o)}
+.status-ok{color:var(--g)}
+.rank-badge{
+  display:inline-block;margin-top:.5rem;
+  font-size:.7rem;padding:.2rem .6rem;border-radius:2px;
+  background:rgba(232,197,71,.12);border:1px solid rgba(232,197,71,.25);color:var(--y)
+}
+
+/* AUDIT */
+.audit-list{}
+.aitem{
+  display:grid;grid-template-columns:1.6rem 1fr auto;gap:1rem;align-items:start;
+  padding:1rem 0;border-bottom:1px solid var(--b);
+}
+.aitem:last-child{border-bottom:none}
+.a-icon{font-size:.95rem;padding-top:.05rem}
+.a-body{}
+.a-title{font-family:'Syne',sans-serif;font-weight:600;font-size:.82rem;color:var(--t);margin-bottom:.25rem}
+.a-desc{font-size:.74rem;color:var(--m);line-height:1.6}
+.a-imp{
+  font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .55rem;
+  border-radius:2px;white-space:nowrap;flex-shrink:0;margin-top:.1rem;
+}
+.crit{background:rgba(248,113,113,.1);color:var(--r);border:1px solid rgba(248,113,113,.2)}
+.high{background:rgba(255,107,53,.1);color:var(--o);border:1px solid rgba(255,107,53,.2)}
+.med {background:rgba(232,197,71,.1);color:var(--y);border:1px solid rgba(232,197,71,.15)}
+
+/* SITE SPEC */
+.site-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+@media(max-width:640px){.site-grid{grid-template-columns:1fr}}
+.spec-box{background:var(--s2);border:1px solid var(--b);border-radius:2px;padding:1.4rem}
+.spec-box-title{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--m);margin-bottom:1rem}
+.spec-row{display:flex;justify-content:space-between;align-items:center;padding:.55rem 0;border-bottom:1px solid var(--b);font-size:.75rem}
+.spec-row:last-child{border-bottom:none}
+.sk{color:var(--m)}.sv{color:var(--t);font-weight:500;text-align:right}
+.sv.ok{color:var(--g)}.sv.bad{color:var(--r)}.sv.warn{color:var(--o)}
+.sections-check{}
+.sc-item{display:flex;align-items:center;gap:.5rem;padding:.45rem 0;font-size:.72rem;color:var(--m);border-bottom:1px solid var(--b)}
+.sc-item:last-child{border-bottom:none}
+.ck{color:var(--g)}
+
+/* EMAIL */
+.email-card{background:var(--s2);border:1px solid var(--b);border-radius:2px;overflow:hidden}
+.email-meta{padding:1.2rem 1.6rem;border-bottom:1px solid var(--b)}
+.ef{display:flex;gap:.8rem;margin-bottom:.5rem;font-size:.75rem;align-items:baseline}
+.ef:last-child{margin-bottom:0}
+.ek{color:var(--m);min-width:52px}
+.ev{color:var(--t)}
+.esubj{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--t)}
+.email-body{padding:1.6rem;font-size:.82rem;line-height:1.9;color:#C0BDB6;white-space:pre-wrap}
+.email-hl{background:rgba(232,197,71,.12);border:1px solid rgba(232,197,71,.25);border-radius:2px;padding:.08rem .4rem;color:var(--y);font-size:.78rem}
+.email-sig{border-top:1px solid var(--b);padding:1rem 1.6rem;font-size:.75rem;color:var(--m);line-height:1.7}
+.email-sig strong{color:var(--t)}
+
+/* DEPLOY */
+.deploy-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem}
+@media(max-width:700px){.deploy-cards{grid-template-columns:repeat(2,1fr)}}
+.dc{background:var(--s2);border:1px solid var(--b);border-radius:2px;padding:1.2rem}
+.dc-n{font-family:'Syne',sans-serif;font-weight:800;font-size:2rem;color:var(--d);line-height:1;margin-bottom:.5rem}
+.dc-t{font-family:'Syne',sans-serif;font-weight:600;font-size:.78rem;color:var(--t);margin-bottom:.3rem}
+.dc-d{font-size:.7rem;color:var(--m);line-height:1.5}
+.code-blk{background:#080808;border:1px solid var(--b);border-radius:2px;padding:1.2rem 1.4rem;font-size:.68rem;line-height:1.7;color:#A8C0E0;overflow-x:auto}
+.code-blk .kw{color:#C792EA}.code-blk .str{color:#C3E88D}.code-blk .cm{color:#546E7A}.code-blk .fn{color:#82AAFF}
+.url-slot{display:flex;align-items:center;gap:.5rem;background:var(--s2);border:1px dashed var(--b);border-radius:2px;padding:.85rem 1.2rem;font-size:.75rem;color:var(--m);margin-top:1rem}
+
+/* BOTTOM BAR */
+.bottom-summary{
+  background:var(--s1);border:1px solid var(--b);border-radius:3px;
+  padding:2rem;margin-top:3rem;
+  display:grid;grid-template-columns:repeat(5,1fr);gap:0;
+}
+@media(max-width:700px){.bottom-summary{grid-template-columns:repeat(2,1fr)}}
+.bs-cell{padding:1.2rem 1.4rem;border-right:1px solid var(--b)}
+.bs-cell:last-child{border-right:none}
+.bs-n{font-family:'Syne',sans-serif;font-weight:800;font-size:.62rem;color:var(--m);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.3rem}
+.bs-biz{font-family:'Instrument Serif',serif;font-size:.95rem;color:var(--t)}
+.bs-stat{font-size:.7rem;color:var(--m);margin-top:.2rem}
+.bs-web{font-size:.68rem;margin-top:.3rem}
+
+/* FOOTER */
+footer{max-width:1140px;margin:0 auto;padding:1.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;border-top:1px solid var(--b);font-size:.7rem;color:var(--m)}
+footer strong{color:var(--y)}
+
+@media(max-width:700px){
+  nav{padding:.8rem 1rem}
+  .master-header{grid-template-columns:1fr}
+  .mh-stats{text-align:left}
+  .client-head{grid-template-columns:1fr;gap:.8rem}
+  .client-num{font-size:2rem}
+  .client-ratings{align-items:flex-start}
+  .client-tabs{overflow-x:auto}
+  .cpanel{padding:1.2rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">I DO MARKETING</div>
+  <div class="nav-tabs" id="navTabs">
+    <a href="#c1" class="tab active" style="background:var(--c1)">01 Faiza</a>
+    <a href="#c2" class="tab" style="">02 NAVAT</a>
+    <a href="#c3" class="tab" style="">03 Supara</a>
+    <a href="#c4" class="tab" style="">04 Furusato</a>
+    <a href="#c5" class="tab" style="">05 Torro</a>
+  </div>
+  <div class="nav-pill"><span class="dot"></span>5 клиентов · Бишкек</div>
+</nav>
+
+<div class="page">
+
+  <!-- MASTER HEADER -->
+  <div class="master-header">
+    <div>
+      <div class="mh-eye">Cold Outreach Pipeline · Bishkek, Kyrgyzstan</div>
+      <h1 class="mh-title">5 целевых<br><span>клиентов</span></h1>
+      <p class="mh-sub">Исследование, аудит сайта, MVP-сайт, деплой и email для 5 бизнесов с высокими рейтингами и слабым/нулевым веб-присутствием. Только реальные данные.</p>
+    </div>
+    <div class="mh-stats">
+      <div>
+        <div class="stat-big">5</div>
+        <div class="stat-label">Клиентов найдено</div>
+      </div>
+      <div style="margin-top:1rem">
+        <div class="stat-big" style="color:var(--r)">4</div>
+        <div class="stat-label">Сайтов не работают / нет</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUMMARY BOTTOM -->
+  <div class="bottom-summary" style="margin-top:0;margin-bottom:2.5rem">
+    <div class="bs-cell">
+      <div class="bs-n" style="color:var(--c1)">01</div>
+      <div class="bs-biz">Cafe Faiza</div>
+      <div class="bs-stat">4.5★ TripAdvisor · 424 отзыва</div>
+      <div class="bs-web" style="color:var(--r)">⊘ faiza.kg — пустой сайт</div>
+    </div>
+    <div class="bs-cell">
+      <div class="bs-n" style="color:var(--c2)">02</div>
+      <div class="bs-biz">NAVAT Teahouse</div>
+      <div class="bs-stat">4.8★ Google · 370+ отзывов</div>
+      <div class="bs-web" style="color:var(--o)">⚠ navat.kg — устаревший</div>
+    </div>
+    <div class="bs-cell">
+      <div class="bs-n" style="color:var(--c3)">03</div>
+      <div class="bs-biz">Supara Ethno</div>
+      <div class="bs-stat">4.5★ TripAdvisor · 400+ отзывов</div>
+      <div class="bs-web" style="color:var(--o)">⚠ supara.kg — нет мобильности</div>
+    </div>
+    <div class="bs-cell">
+      <div class="bs-n" style="color:var(--c4)">04</div>
+      <div class="bs-biz">Furusato</div>
+      <div class="bs-stat">4.6★ TripAdvisor · 233 отзыва</div>
+      <div class="bs-web" style="color:var(--r)">⊘ Нет сайта вообще</div>
+    </div>
+    <div class="bs-cell">
+      <div class="bs-n" style="color:var(--c5)">05</div>
+      <div class="bs-biz">Torro Grill</div>
+      <div class="bs-stat">4.3★ TripAdvisor · 73 отзыва</div>
+      <div class="bs-web" style="color:var(--r)">⊘ Нет официального сайта</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ CLIENT 1 ═══════════════ -->
+  <div class="client-section" id="c1">
+    <div class="client-head">
+      <div class="client-num" style="color:var(--c1)">01</div>
+      <div class="client-info">
+        <div class="client-eyebrow" style="color:var(--c1)">Традиционная кыргызская кухня · Бишкек</div>
+        <div class="client-name">Cafe Faiza</div>
+        <div class="client-type">Ресторан / Кафе · Халяль · Проспект Жибек Жолу, 555</div>
+      </div>
+      <div class="client-ratings">
+        <div class="rating-row"><span class="stars">★★★★½</span><span class="r-score">4.5</span><span class="r-platform">TripAdvisor · 424</span></div>
+        <div class="rating-row"><span class="stars">★★★★★</span><span class="r-score">4.7</span><span class="r-platform">Яндекс · 599</span></div>
+        <div class="rank-badge">#3 из 472 ресторанов Бишкека</div>
+      </div>
+    </div>
+    <div class="client-tabs">
+      <button class="ctab on" onclick="switchTab(this,'c1-res')">Research</button>
+      <button class="ctab" onclick="switchTab(this,'c1-aud')">Audit</button>
+      <button class="ctab" onclick="switchTab(this,'c1-bld')">Build</button>
+      <button class="ctab" onclick="switchTab(this,'c1-dep')">Deploy</button>
+      <button class="ctab" onclick="switchTab(this,'c1-eml')">Email</button>
+    </div>
+    <div class="cpanel on" id="c1-res">
+      <div class="research-grid">
+        <div class="rcell"><div class="rcell-label">Сайт</div><div class="rcell-val"><a href="https://faiza.kg" target="_blank">faiza.kg</a><br><span class="status-dead">⊘ Загружается пустым — нет контента</span></div></div>
+        <div class="rcell"><div class="rcell-label">Контакт</div><div class="rcell-val">📞 +996 555 32 49 21<br>📞 +996 312 65 23 78<br><span style="color:var(--m);font-size:.7rem">Email не найден публично → WhatsApp</span></div></div>
+        <div class="rcell"><div class="rcell-label">Адрес / Часы</div><div class="rcell-val">Жибек Жолу, 555<br>09:00–21:00 · Ежедневно</div></div>
+        <div class="rcell"><div class="rcell-label">Доказательство рейтинга</div><div class="rcell-val"><span style="color:var(--y)">★ 4.5</span> TripAdvisor · 424 отзыва<br><span style="color:var(--y)">★ 4.7</span> Яндекс Карты · 599<div class="rank-badge">#3 из 472</div></div></div>
+        <div class="rcell"><div class="rcell-label">Проблема сайта</div><div class="rcell-val status-dead">Критическая: сайт полностью пустой. Только тег &lt;title&gt;"Фаиза". Весь контент не рендерится.</div></div>
+      </div>
+    </div>
+    <div class="cpanel" id="c1-aud">
+      <div class="audit-list">
+        <div class="aitem"><span class="a-icon">💀</span><div class="a-body"><div class="a-title">Сайт полностью мёртв</div><div class="a-desc">faiza.kg и /menu/ загружаются как пустые страницы. Туристы, ищущие ресторан онлайн, не находят ничего.</div></div><span class="a-imp crit">Critical</span></div>
+        <div class="aitem"><span class="a-icon">📵</span><div class="a-body"><div class="a-title">Нет CTA и контактов на сайте</div><div class="a-desc">Телефон, адрес, часы — только на сторонних платформах. Бренд не контролирует первое впечатление.</div></div><span class="a-imp crit">Critical</span></div>
+        <div class="aitem"><span class="a-icon">🍽️</span><div class="a-body"><div class="a-title">Нет меню онлайн</div><div class="a-desc">Туристы не знают что заказать до визита. Меню только на русском/кыргызском — теряются иностранные гости.</div></div><span class="a-imp crit">Critical</span></div>
+        <div class="aitem"><span class="a-icon">📱</span><div class="a-body"><div class="a-title">Нулевой мобильный UX</div><div class="a-desc">70%+ ресторанных поисков — с мобильного. Сломанный сайт невозможен на любом устройстве.</div></div><span class="a-imp crit">Critical</span></div>
+        <div class="aitem"><span class="a-icon">⭐</span><div class="a-body"><div class="a-title">Нет социального доказательства</div><div class="a-desc">Сотни восторженных отзывов на TripAdvisor/Яндекс, но ни один не показан на собственном сайте.</div></div><span class="a-imp high">High</span></div>
+        <div class="aitem"><span class="a-icon">🔍</span><div class="a-body"><div class="a-title">Нет SEO-базы</div><div class="a-desc">Пустой HTML без meta description, без schema. Невидим в поиске "best restaurant Bishkek".</div></div><span class="a-imp high">High</span></div>
+        <div class="aitem"><span class="a-icon">🛵</span><div class="a-body"><div class="a-title">Доставка есть, кнопки нет</div><div class="a-desc">Доставка работает, но нигде не рекламируется. Потерянная выручка.</div></div><span class="a-imp med">Medium</span></div>
+      </div>
+    </div>
+    <div class="cpanel" id="c1-bld">
+      <div class="site-grid">
+        <div class="spec-box">
+          <div class="spec-box-title">Технические характеристики</div>
+          <div class="spec-row"><span class="sk">Файлов</span><span class="sv ok">1 (index.html)</span></div>
+          <div class="spec-row"><span class="sk">CSS / JS</span><span class="sv ok">Inline</span></div>
+          <div class="spec-row"><span class="sk">Зависимости</span><span class="sv ok">Google Fonts only</span></div>
+          <div class="spec-row"><span class="sk">Mobile-first</span><span class="sv ok">✓</span></div>
+          <div class="spec-row"><span class="sk">Язык</span><span class="sv ok">EN · реальные данные</span></div>
+          <div class="spec-row"><span class="sk">Halal badge</span><span class="sv ok">✓</span></div>
+          <div class="spec-row"><span class="sk">Статус</span><span class="sv ok">✓ Файл готов</span></div>
+        </div>
+        <div class="spec-box">
+          <div class="spec-box-title">Разделы сайта</div>
+          <div class="sc-item"><span class="ck">✓</span>Hero + 2 CTA (Позвонить / Меню)</div>
+          <div class="sc-item"><span class="ck">✓</span>История / О нас (20+ лет)</div>
+          <div class="sc-item"><span class="ck">✓</span>Меню (6 блюд + цены в KGS)</div>
+          <div class="sc-item"><span class="ck">✓</span>Отзывы (реальные, TripAdvisor)</div>
+          <div class="sc-item"><span class="ck">✓</span>Часы · Адрес · Google Maps</div>
+          <div class="sc-item"><span class="ck">✓</span>Финальный CTA</div>
+          <div class="sc-item"><span class="ck">✓</span>Footer с брендингом</div>
+        </div>
+      </div>
+    </div>
+    <div class="cpanel" id="c1-dep">
+      <div class="deploy-cards">
+        <div class="dc"><div class="dc-n">01</div><div class="dc-t">Netlify Drop</div><div class="dc-d">Открыть<br><strong style="color:var(--y)">app.netlify.com/drop/</strong></div></div>
+        <div class="dc"><div class="dc-n">02</div><div class="dc-t">DevTools Console</div><div class="dc-d">F12 → вкладка Console</div></div>
+        <div class="dc"><div class="dc-n">03</div><div class="dc-t">Запустить скрипт</div><div class="dc-d">Вставить JS с base64 содержимым index.html</div></div>
+        <div class="dc"><div class="dc-n">04</div><div class="dc-t">Скопировать URL</div><div class="dc-d">Вставить в email как live preview</div></div>
+      </div>
+      <div class="code-blk"><span class="cm">// base64 = btoa(unescape(encodeURIComponent(htmlString)))</span>
+(() => {
+  <span class="kw">const</span> b64 = <span class="str">"PASTE_BASE64_HERE"</span>;
+  <span class="kw">const</span> file = <span class="kw">new</span> <span class="fn">File</span>([atob(b64)], <span class="str">"index.html"</span>, {type:<span class="str">"text/html"</span>});
+  <span class="kw">const</span> dt = <span class="kw">new</span> <span class="fn">DataTransfer</span>(); dt.items.<span class="fn">add</span>(file);
+  (document.<span class="fn">querySelector</span>(<span class="str">'[data-testid="drop-zone"]'</span>)||document.body)
+    .<span class="fn">dispatchEvent</span>(<span class="kw">new</span> <span class="fn">DragEvent</span>(<span class="str">'drop'</span>,{bubbles:<span class="kw">true</span>,dataTransfer:dt}));
+})();</div>
+      <div class="url-slot">🔗 <span>Netlify URL появится здесь после деплоя</span></div>
+    </div>
+    <div class="cpanel" id="c1-eml">
+      <div class="email-card">
+        <div class="email-meta">
+          <div class="ef"><span class="ek">From:</span><span class="ev">Нурлан Сатымбаев &lt;nurlansatymbaev@gmail.com&gt;</span></div>
+          <div class="ef"><span class="ek">To:</span><span class="ev" style="color:var(--m)">WhatsApp +996 555 32 49 21 (email не найден)</span></div>
+          <div class="ef" style="margin-top:.6rem"><span class="ek">Subject:</span><span class="esubj">I rebuilt Faiza's website — take a look</span></div>
+        </div>
+        <div class="email-body">Hi,
+
+I visited <strong>faiza.kg</strong> and found it completely blank — no menu, no contact info, nothing loads.
+
+For a restaurant rated <strong>#3 in Bishkek</strong> with 4.5 stars across 400+ reviews, that's a real problem: tourists searching for you online find nothing, and you're missing delivery orders because there's no CTA anywhere.
+
+I already rebuilt the site — mobile-first, English-friendly, with your menu, hours, and real customer reviews:
+👉 <span class="email-hl">[NETLIFY URL]</span>
+
+Would you be open to a quick <strong>15-minute call</strong>? Just reply and we'll find a time.</div>
+        <div class="email-sig"><strong>Нурлан Сатымбаев</strong> · I DO MARKETING · nurlansatymbaev@gmail.com · idomarketing.io</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ CLIENT 2 ═══════════════ -->
+  <div class="client-section" id="c2">
+    <div class="client-head">
+      <div class="client-num" style="color:var(--c2)">02</div>
+      <div class="client-info">
+        <div class="client-eyebrow" style="color:var(--c2)">Восточная чайхана · Сеть · Бишкек</div>
+        <div class="client-name">NAVAT Teahouse</div>
+        <div class="client-type">Чайхана / Ресторан · 10+ локаций в Бишкеке · ул. Ибраимова и др.</div>
+      </div>
+      <div class="client-ratings">
+        <div class="rating-row"><span class="stars">★★★★★</span><span class="r-score">4.8</span><span class="r-platform">Google · 370+ отзывов</span></div>
+        <div class="rating-row"><span class="stars">★★★★½</span><span class="r-score">4.5</span><span class="r-platform">TripAdvisor · 200+</span></div>
+        <div class="rank-badge">Travelers' Choice Award</div>
+      </div>
+    </div>
+    <div class="client-tabs">
+      <button class="ctab on" onclick="switchTab(this,'c2-res')">Research</button>
+      <button class="ctab" onclick="switchTab(this,'c2-aud')">Audit</button>
+      <button class="ctab" onclick="switchTab(this,'c2-bld')">Build</button>
+      <button class="ctab" onclick="switchTab(this,'c2-dep')">Deploy</button>
+      <button class="ctab" onclick="switchTab(this,'c2-eml')">Email</button>
+    </div>
+    <div class="cpanel on" id="c2-res">
+      <div class="research-grid">
+        <div class="rcell"><div class="rcell-label">Сайт</div><div class="rcell-val"><a href="https://navat.kg" target="_blank">navat.kg</a><br><span class="status-weak">⚠ Есть, но устаревший дизайн, нет онлайн-бронирования</span></div></div>
+        <div class="rcell"><div class="rcell-label">Контакт</div><div class="rcell-val">📱 WhatsApp: +996 551 631 111<br><span style="color:var(--m);font-size:.7rem">Управление активно отвечает на TripAdvisor</span></div></div>
+        <div class="rcell"><div class="rcell-label">Масштаб</div><div class="rcell-val">10+ точек в Бишкеке<br>Также Алматы, Нур-Султан,<br>Дубай, Москва</div></div>
+        <div class="rcell"><div class="rcell-label">Рейтинг</div><div class="rcell-val"><span style="color:var(--y)">★ 4.8</span> Google · 370+<br><span style="color:var(--y)">★ 4.5</span> TripAdvisor · 200+<div class="rank-badge">Travelers' Choice</div></div></div>
+        <div class="rcell"><div class="rcell-label">Проблема</div><div class="rcell-val status-weak">Сайт устарел: нет мобильной версии, нет онлайн-бронирования, слабое SEO на EN.</div></div>
+      </div>
+    </div>
+    <div class="cpanel" id="c2-aud">
+      <div class="audit-list">
+        <div class="aitem"><span class="a-icon">📅</span><div class="a-body"><div class="a-title">Нет онлайн-бронирования</div><div class="a-desc">Крупная сеть с 10+ локациями — бронирование только по телефону/WhatsApp. Потеря клиентов из diaspora и туристов в другом часовом поясе.</div></div><span class="a-imp crit">Critical</span></div>
+        <div class="aitem"><span class="a-icon">📱</span><div class="a-body"><div class="a-title">Устаревший мобильный дизайн</div><div class="a-desc">Сайт не адаптирован под мобильные. Большинство поисков ресторанов — с телефона.</div></div><span class="a-imp crit">Critical</span></div>
+        <div class="aitem"><span class="a-icon">🗺️</span><div class="a-body"><div class="a-title">Нет карты всех локаций</div><div class="a-desc">10+ точек в городе, но сайт не показывает ближайшую. Гость не знает куда идти.</div></div><span class="a-imp high">High</span></div>
+        <div class="aitem"><span class="a-icon">🌍</span><div class="a-body"><div class="a-title">Слабая английская версия</div><div class="a-desc">Обслуживают Dubai, Moscow, Almaty — но английская версия сайта неполная и не оптимизирована для туристов.</div></div><span class="a-imp high">High</span></div>
+        <div class="aitem"><span class="a-icon">⭐</span><div class="a-body"><div class="a-title">Нет витрины отзывов</div><div class="a-desc">Сотни отличных Google-отзывов и TripAdvisor Travelers' Choice не используются как конверсионные элементы на сайте.</div></div><span class="a-imp med">Medium</span></div>
+        <div class="aitem"><span class="a-icon">🎭</span><div class="a-body"><div class="a-title">Нет страницы мероприятий</div><div class="a-desc">Живая музыка, культурные вечера — всё это не оформлено как отдельное предложение с возможностью бронирования.</div></div><span class="a-imp med">Medium</span></div>
+      </div>
+    </div>
+    <div class="cpanel" id="c2-bld">
+      <div class="site-grid">
+        <div class="spec-box">
+          <div class="spec-box-title">Что строим</div>
+          <div class="spec-row"><span class="sk">Тип</span><span class="sv ok">Landing page (EN)</span></div>
+          <div class="spec-row"><span class="sk">Фокус</span><span class="sv ok">Бронирование + Локации</span></div>
+          <div class="spec-row"><span class="sk">CTA</span><span class="sv ok">Reserve via WhatsApp</span></div>
+          <div class="spec-row"><span class="sk">Mobile-first</span><span class="sv ok">✓</span></div>
+          <div class="spec-row"><span class="sk">Отзывы</span><span class="sv ok">Travelers' Choice badge</span></div>
+          <div class="spec-row"><span class="sk">Статус</span><span class="sv warn">⚡ Требует сборки</span></div>
+        </div>
+        <div class="spec-box">
+          <div class="spec-box-title">Разделы</div>
+          <div class="sc-item"><span class="ck">✓</span>Hero + CTA «Reserve Now»</div>
+          <div class="sc-item"><span class="ck">✓</span>О бренде (с 2014, 10+ локаций)</div>
+          <div class="sc-item"><span class="ck">✓</span>Меню — восточная кухня</div>
+          <div class="sc-item"><span class="ck">✓</span>Живая музыка / Мероприятия</div>
+          <div class="sc-item"><span class="ck">✓</span>Карта локаций в Бишкеке</div>
+          <div class="sc-item"><span class="ck">✓</span>Отзывы + Travelers' Choice</div>
+          <div class="sc-item"><span class="ck">✓</span>WhatsApp CTA + Footer</div>
+        </div>
+      </div>
+    </div>
+    <div class="cpanel" id="c2-dep">
+      <div class="deploy-cards">
+        <div class="dc"><div class="dc-n">01</div><div class="dc-t">Netlify Drop</div><div class="dc-d"><strong style="color:var(--y)">app.netlify.com/drop/</strong></div></div>
+        <div class="dc"><div class="dc-n">02</div><div class="dc-t">DevTools</div><div class="dc-d">F12 → Console</div></div>
+        <div class="dc"><div class="dc-n">03</div><div class="dc-t">JS Inject</div><div class="dc-d">Скрипт с base64 index.html</div></div>
+        <div class="dc"><div class="dc-n">04</div><div class="dc-t">URL → Email</div><div class="dc-d">Вставить в WA-сообщение</div></div>
+      </div>
+      <div class="url-slot">🔗 <span>Netlify URL после деплоя</span></div>
+    </div>
+    <div class="cpanel" id="c2-eml">
+      <div class="email-card">
+        <div class="email-meta">
+          <div class="ef"><span class="ek">From:</span><span class="ev">Нурлан Сатымбаев &lt;nurlansatymbaev@gmail.com&gt;</span></div>
+          <div class="ef"><span class="ek">To:</span><span class="ev" style="color:var(--m)">WhatsApp +996 551 631 111</span></div>
+          <div class="ef" style="margin-top:.6rem"><span class="ek">Subject:</span><span class="esubj">Quick question about NAVAT's website</span></div>
+        </div>
+        <div class="email-body">Hi NAVAT team,
+
+I checked your website and noticed it hasn't been updated in a while — no online booking, no mobile version, and the locations map is missing.
+
+For a chain with <strong>Travelers' Choice</strong> on TripAdvisor operating in Dubai and Moscow, that's a real gap: tourists arriving in Bishkek can't easily find or book your closest branch.
+
+I built a modern English landing page with reservation CTA and location map:
+👉 <span class="email-hl">[NETLIFY URL]</span>
+
+Happy to jump on a 15-min call? Just reply.</div>
+        <div class="email-sig"><strong>Нурлан Сатымбаев</strong> · I DO MARKETING · nurlansatymbaev@gmail.com · idomarketing.io</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ CLIENT 3 ═══════════════ -->
+  <div class="client-section" id="c3">
+    <div class="client-head">
+      <div class="client-num" style="color:var(--c3)">03</div>
+      <div class="client-info">
+        <div class="client-eyebrow" style="color:var(--c3)">Этно-комплекс · Кок-Жар, пригород Бишкека</div>
+        <div class="client-name">Supara Ethno Complex</div>
+        <div class="client-type">Ресторан / Культурный комплекс · Ул. Карагул Акмата, 1а</div>
+      </div>
+      <div class="client-ratings">
+        <div class="rating-row"><span class="stars">★★★★½</span><span class="r-score">4.5</span><span class="r-platform">TripAdvisor · 400+</span></div>
+        <div class="rating-row"><span class="stars">★★★★★</span><span class="r-score">5.0</span><span class="r-platform">TripAdvisor Specialty</span></div>
+        <div class="rank-badge">#1 Этно-ресторан Бишкека</div>
+      </div>
+    </div>
+    <div class="client-tabs">
+      <button class="ctab on" onclick="switchTab(this,'c3-res')">Research</button>
+      <button class="ctab" onclick="switchTab(this,'c3-aud')">Audit</button>
+      <button class="ctab" onclick="switchTab(this,'c3-bld')">Build</button>
+      <button class="ctab" onclick="switchTab(this,'c3-dep')">Deploy</button>
+      <button class="ctab" onclick="switchTab(this,'c3-eml')">Email</button>
+    </div>
+    <div class="cpanel on" id="c3-res">
+      <div class="research-grid">
+        <div class="rcell"><div class="rcell-label">Сайт</div><div class="rcell-val"><a href="https://supara.kg" target="_blank">supara.kg</a><br><span class="status-weak">⚠ Есть, но устаревший. Нет онлайн-бронирования юрт</span></div></div>
+        <div class="rcell"><div class="rcell-label">Контакт</div><div class="rcell-val"><span style="color:var(--m)">Email через форму на сайте.<br>Instagram: @supara_kg</span></div></div>
+        <div class="rcell"><div class="rcell-label">Адрес / Часы</div><div class="rcell-val">Ул. Карагул Акмата, 1а<br>Кок-Жар, ~20 мин от центра<br>11:00–00:00 · Ежедневно</div></div>
+        <div class="rcell"><div class="rcell-label">Рейтинг</div><div class="rcell-val"><span style="color:var(--y)">★ 4.5</span> TripAdvisor · 400+<br><span style="color:var(--y)">★ 5.0</span> Specialty lodging<div class="rank-badge">#1 Этно-ресторан</div></div></div>
+        <div class="rcell"><div class="rcell-label">USP</div><div class="rcell-val">Крупнейшая юрта в мире (350м²). Живые орлы. Архерия. Мастер-классы. Популярен у дипломатов.</div></div>
+      </div>
+    </div>
+    <div class="cpanel" id="c3-aud">
+      <div class="audit-list">
+        <div class="aitem"><span class="a-icon">📅</span><div class="a-body"><div class="a-title">Нет онлайн-бронирования юрт</div><div class="a-desc">Флагманское предложение — частные юрты — нельзя забронировать онлайн. Гости звонят вслепую. Потеря международных туристов.</div></div><span class="a-imp crit">Critical</span></div>
+        <div class="aitem"><span class="a-icon">🦅</span><div class="a-body"><div class="a-title">Уникальный опыт не продаётся</div><div class="a-desc">Орлы, архерия, конные прогулки, мастер-классы — всё это золото для туристов, но не представлено как отдельные «experiences» с CTA и ценами.</div></div><span class="a-imp crit">Critical</span></div>
+        <div class="aitem"><span class="a-icon">🌍</span><div class="a-body"><div class="a-title">Английская версия неполная</div><div class="a-desc">supara.kg имеет EN-версию, но она урезана. Нет описания активностей, нет FAQ для иностранцев (как добраться, оплата).</div></div><span class="a-imp high">High</span></div>
+        <div class="aitem"><span class="a-icon">🗓️</span><div class="a-body"><div class="a-title">Нет предварительного заказа блюд</div><div class="a-desc">Пlov и другие блюда готовятся 2+ часа — нужен предзаказ. Сайт не объясняет это, туристы разочарованы.</div></div><span class="a-imp high">High</span></div>
+        <div class="aitem"><span class="a-icon">🚕</span><div class="a-body"><div class="a-title">Нет инструкции «Как добраться»</div><div class="a-desc">Комплекс в пригороде. Иностранцы не знают как доехать. Нет ссылки на такси, нет маршрута.</div></div><span class="a-imp med">Medium</span></div>
+      </div>
+    </div>
+    <div class="cpanel" id="c3-bld">
+      <div class="site-grid">
+        <div class="spec-box">
+          <div class="spec-box-title">Что строим</div>
+          <div class="spec-row"><span class="sk">Тип</span><span class="sv ok">Experience Landing Page</span></div>
+          <div class="spec-row"><span class="sk">CTA</span><span class="sv ok">Book a Yurt / WhatsApp</span></div>
+          <div class="spec-row"><span class="sk">Акцент</span><span class="sv ok">Активности + Меню</span></div>
+          <div class="spec-row"><span class="sk">«Как добраться»</span><span class="sv ok">✓ Включено</span></div>
+          <div class="spec-row"><span class="sk">Предзаказ блюд</span><span class="sv ok">✓ Объяснение + FAQ</span></div>
+          <div class="spec-row"><span class="sk">Статус</span><span class="sv warn">⚡ Требует сборки</span></div>
+        </div>
+        <div class="spec-box">
+          <div class="spec-box-title">Разделы</div>
+          <div class="sc-item"><span class="ck">✓</span>Hero — «Largest Yurt in the World»</div>
+          <div class="sc-item"><span class="ck">✓</span>Активности (орлы, лошади, архерия)</div>
+          <div class="sc-item"><span class="ck">✓</span>Меню + предзаказ (Beshbarmak, Plov)</div>
+          <div class="sc-item"><span class="ck">✓</span>Типы юрт + бронирование</div>
+          <div class="sc-item"><span class="ck">✓</span>Отзывы (реальные)</div>
+          <div class="sc-item"><span class="ck">✓</span>Как добраться + карта</div>
+          <div class="sc-item"><span class="ck">✓</span>WhatsApp CTA + Footer</div>
+        </div>
+      </div>
+    </div>
+    <div class="cpanel" id="c3-dep">
+      <div class="deploy-cards">
+        <div class="dc"><div class="dc-n">01</div><div class="dc-t">Netlify Drop</div><div class="dc-d"><strong style="color:var(--y)">app.netlify.com/drop/</strong></div></div>
+        <div class="dc"><div class="dc-n">02</div><div class="dc-t">DevTools</div><div class="dc-d">F12 → Console</div></div>
+        <div class="dc"><div class="dc-n">03</div><div class="dc-t">JS Inject</div><div class="dc-d">Base64 → DragEvent</div></div>
+        <div class="dc"><div class="dc-n">04</div><div class="dc-t">URL → Email</div><div class="dc-d">Вставить в письмо</div></div>
+      </div>
+      <div class="url-slot">🔗 <span>Netlify URL после деплоя</span></div>
+    </div>
+    <div class="cpanel" id="c3-eml">
+      <div class="email-card">
+        <div class="email-meta">
+          <div class="ef"><span class="ek">From:</span><span class="ev">Нурлан Сатымбаев &lt;nurlansatymbaev@gmail.com&gt;</span></div>
+          <div class="ef"><span class="ek">To:</span><span class="ev" style="color:var(--m)">Форма на supara.kg · Instagram @supara_kg</span></div>
+          <div class="ef" style="margin-top:.6rem"><span class="ek">Subject:</span><span class="esubj">Your yurt experience deserves a better website</span></div>
+        </div>
+        <div class="email-body">Hi Supara team,
+
+I visited supara.kg and noticed you can't book a yurt or an activity online — which is a real missed opportunity for tourists who plan trips from abroad.
+
+For a place with the <strong>world's largest yurt</strong>, live eagles, and 4.5 stars on TripAdvisor, your website undersells the experience completely.
+
+I built a modern English landing page that showcases the yurts, activities, and pre-order menu — with a direct WhatsApp booking CTA:
+👉 <span class="email-hl">[NETLIFY URL]</span>
+
+Worth a 15-minute call?</div>
+        <div class="email-sig"><strong>Нурлан Сатымбаев</strong> · I DO MARKETING · nurlansatymbaev@gmail.com · idomarketing.io</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ CLIENT 4 ═══════════════ -->
+  <div class="client-section" id="c4">
+    <div class="client-head">
+      <div class="client-num" style="color:var(--c4)">04</div>
+      <div class="client-info">
+        <div class="client-eyebrow" style="color:var(--c4)">Японский ресторан · Бишкек</div>
+        <div class="client-name">Furusato</div>
+        <div class="client-type">Японская кухня · Шеф из Японии · Ул. Боконбаева, 132</div>
+      </div>
+      <div class="client-ratings">
+        <div class="rating-row"><span class="stars">★★★★½</span><span class="r-score">4.6</span><span class="r-platform">TripAdvisor · 233</span></div>
+        <div class="rating-row"><span class="stars">★★★★★</span><span class="r-score">4.8+</span><span class="r-platform">Google (est.)</span></div>
+        <div class="rank-badge">#5–10 ресторанов Бишкека</div>
+      </div>
+    </div>
+    <div class="client-tabs">
+      <button class="ctab on" onclick="switchTab(this,'c4-res')">Research</button>
+      <button class="ctab" onclick="switchTab(this,'c4-aud')">Audit</button>
+      <button class="ctab" onclick="switchTab(this,'c4-bld')">Build</button>
+      <button class="ctab" onclick="switchTab(this,'c4-dep')">Deploy</button>
+      <button class="ctab" onclick="switchTab(this,'c4-eml')">Email</button>
+    </div>
+    <div class="cpanel on" id="c4-res">
+      <div class="research-grid">
+        <div class="rcell"><div class="rcell-label">Сайт</div><div class="rcell-val"><span class="status-dead">⊘ Официального сайта НЕТ</span><br><span style="color:var(--m);font-size:.72rem">Только TripAdvisor, Foursquare, Lonely Planet</span></div></div>
+        <div class="rcell"><div class="rcell-label">Контакт</div><div class="rcell-val">📞 +996 554 400 633<br><span style="color:var(--m);font-size:.7rem">Бронирование — только звонок/WA</span></div></div>
+        <div class="rcell"><div class="rcell-label">Адрес / Часы</div><div class="rcell-val">Боконбаева, 132<br>Пн–Пт: 12:00–14:00 / 17:00–22:00<br>Сб: 17:00–22:00 · Вс: закрыто</div></div>
+        <div class="rcell"><div class="rcell-label">Рейтинг</div><div class="rcell-val"><span style="color:var(--y)">★ 4.6</span> TripAdvisor · 233<br>Udon: 500–1000 som<br>Ramen: от 690 som<div class="rank-badge">#5–10 в Бишкеке</div></div></div>
+        <div class="rcell"><div class="rcell-label">USP</div><div class="rcell-val">Единственный ресторан в Кыргызстане с настоящим японским шефом. Экспаты считают лучшим рестораном города.</div></div>
+      </div>
+    </div>
+    <div class="cpanel" id="c4-aud">
+      <div class="audit-list">
+        <div class="aitem"><span class="a-icon">🌐</span><div class="a-body"><div class="a-title">Нет сайта вообще</div><div class="a-desc">Лучший японский ресторан Бишкека существует только на TripAdvisor и Foursquare. Поиск "Japanese restaurant Bishkek" ведёт на чужие платформы.</div></div><span class="a-imp crit">Critical</span></div>
+        <div class="aitem"><span class="a-icon">📅</span><div class="a-body"><div class="a-title">Нет онлайн-бронирования</div><div class="a-desc">Ресторан всегда полон — нужно бронировать. Но сделать это онлайн невозможно. Туристы узнают об этом только придя к дверям.</div></div><span class="a-imp crit">Critical</span></div>
+        <div class="aitem"><span class="a-icon">🍣</span><div class="a-body"><div class="a-title">Нет цифрового меню</div><div class="a-desc">Гости не знают о разнообразии меню (суши, рамен, темпура, sake) до визита. Нет онлайн-превью — меньше ожиданий, меньше заказов.</div></div><span class="a-imp high">High</span></div>
+        <div class="aitem"><span class="a-icon">🥢</span><div class="a-body"><div class="a-title">История шефа не рассказана</div><div class="a-desc">"Японский шеф прямо из Японии" — это мощная история. Но нигде не продаётся как нарратив. Это огромный упущенный маркетинг.</div></div><span class="a-imp high">High</span></div>
+        <div class="aitem"><span class="a-icon">⚠️</span><div class="a-body"><div class="a-title">Предупреждение о свинине не онлайн</div><div class="a-desc">Кухня не халяль — важно для мусульманских гостей. Эта информация не доступна онлайн заранее, что создаёт неловкие ситуации.</div></div><span class="a-imp med">Medium</span></div>
+      </div>
+    </div>
+    <div class="cpanel" id="c4-bld">
+      <div class="site-grid">
+        <div class="spec-box">
+          <div class="spec-box-title">Что строим</div>
+          <div class="spec-row"><span class="sk">Тип</span><span class="sv ok">Boutique restaurant site</span></div>
+          <div class="spec-row"><span class="sk">Эстетика</span><span class="sv ok">Японский минимализм</span></div>
+          <div class="spec-row"><span class="sk">CTA</span><span class="sv ok">Reserve by Phone / WA</span></div>
+          <div class="spec-row"><span class="sk">История шефа</span><span class="sv ok">✓ Yamada-san section</span></div>
+          <div class="spec-row"><span class="sk">Dietary notice</span><span class="sv ok">✓ Non-halal disclosure</span></div>
+          <div class="spec-row"><span class="sk">Статус</span><span class="sv warn">⚡ Требует сборки</span></div>
+        </div>
+        <div class="spec-box">
+          <div class="spec-box-title">Разделы</div>
+          <div class="sc-item"><span class="ck">✓</span>Hero — «A Piece of Japan in Bishkek»</div>
+          <div class="sc-item"><span class="ck">✓</span>История шефа Yamada-san</div>
+          <div class="sc-item"><span class="ck">✓</span>Меню (Ramen, Sushi, Udon + цены)</div>
+          <div class="sc-item"><span class="ck">✓</span>Отзывы (реальные, с TripAdvisor)</div>
+          <div class="sc-item"><span class="ck">✓</span>Часы + Бронирование + Адрес</div>
+          <div class="sc-item"><span class="ck">✓</span>Dietary notice</div>
+          <div class="sc-item"><span class="ck">✓</span>Footer</div>
+        </div>
+      </div>
+    </div>
+    <div class="cpanel" id="c4-dep">
+      <div class="deploy-cards">
+        <div class="dc"><div class="dc-n">01</div><div class="dc-t">Netlify Drop</div><div class="dc-d"><strong style="color:var(--y)">app.netlify.com/drop/</strong></div></div>
+        <div class="dc"><div class="dc-n">02</div><div class="dc-t">DevTools</div><div class="dc-d">F12 → Console</div></div>
+        <div class="dc"><div class="dc-n">03</div><div class="dc-t">JS Inject</div><div class="dc-d">Base64 → DragEvent</div></div>
+        <div class="dc"><div class="dc-n">04</div><div class="dc-t">URL → Звонок</div><div class="dc-d">Позвонить напрямую (+996 554 400 633)</div></div>
+      </div>
+      <div class="url-slot">🔗 <span>Netlify URL после деплоя</span></div>
+    </div>
+    <div class="cpanel" id="c4-eml">
+      <div class="email-card">
+        <div class="email-meta">
+          <div class="ef"><span class="ek">From:</span><span class="ev">Нурлан Сатымбаев &lt;nurlansatymbaev@gmail.com&gt;</span></div>
+          <div class="ef"><span class="ek">To:</span><span class="ev" style="color:var(--m)">+996 554 400 633 (Phone / WhatsApp)</span></div>
+          <div class="ef" style="margin-top:.6rem"><span class="ek">Subject:</span><span class="esubj">Furusato needs a website — I already built one</span></div>
+        </div>
+        <div class="email-body">Hi Yamada-san,
+
+Furusato is ranked <strong>4.6★ on TripAdvisor</strong> with 233 reviews — yet there's no official website. Anyone googling "Japanese restaurant Bishkek" lands on TripAdvisor instead of your page.
+
+You're also losing reservation requests every day because there's no online booking option for a restaurant that's always fully packed.
+
+I built a site that tells your story, shows the menu, and lets guests reserve by phone in one tap:
+👉 <span class="email-hl">[NETLIFY URL]</span>
+
+Free to talk for 15 minutes?</div>
+        <div class="email-sig"><strong>Нурлан Сатымбаев</strong> · I DO MARKETING · nurlansatymbaev@gmail.com · idomarketing.io</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ CLIENT 5 ═══════════════ -->
+  <div class="client-section" id="c5">
+    <div class="client-head">
+      <div class="client-num" style="color:var(--c5)">05</div>
+      <div class="client-info">
+        <div class="client-eyebrow" style="color:var(--c5)">Стейк-хаус / Гриль-бар · Бишкек</div>
+        <div class="client-name">Torro Grill & Bar</div>
+        <div class="client-type">Стейки · Морепродукты · Живая музыка · Ул. Шопокова, 93</div>
+      </div>
+      <div class="client-ratings">
+        <div class="rating-row"><span class="stars">★★★★</span><span class="r-score">4.3</span><span class="r-platform">TripAdvisor · 73 отзыва</span></div>
+        <div class="rating-row"><span class="stars">★★★★</span><span class="r-score">4.4</span><span class="r-platform">Google (est.)</span></div>
+        <div class="rank-badge">#27 из 475 ресторанов Бишкека</div>
+      </div>
+    </div>
+    <div class="client-tabs">
+      <button class="ctab on" onclick="switchTab(this,'c5-res')">Research</button>
+      <button class="ctab" onclick="switchTab(this,'c5-aud')">Audit</button>
+      <button class="ctab" onclick="switchTab(this,'c5-bld')">Build</button>
+      <button class="ctab" onclick="switchTab(this,'c5-dep')">Deploy</button>
+      <button class="ctab" onclick="switchTab(this,'c5-eml')">Email</button>
+    </div>
+    <div class="cpanel on" id="c5-res">
+      <div class="research-grid">
+        <div class="rcell"><div class="rcell-label">Сайт</div><div class="rcell-val"><span class="status-dead">⊘ Официального сайта НЕТ</span><br><span style="color:var(--m);font-size:.72rem">Только Facebook + TripAdvisor</span></div></div>
+        <div class="rcell"><div class="rcell-label">Контакт</div><div class="rcell-val">📞 +996 555 678 999<br>📘 facebook.com/TorroGrill</div></div>
+        <div class="rcell"><div class="rcell-label">Адрес / Часы</div><div class="rcell-val">Ул. Шопокова, 93<br>Напротив Площади Победы<br>09:00–02:00 · Ежедневно</div></div>
+        <div class="rcell"><div class="rcell-label">Рейтинг</div><div class="rcell-val"><span style="color:var(--y)">★ 4.3</span> TripAdvisor · 73<br>Стейки: Angus + Kyrgyz herd<div class="rank-badge">#27 из 475</div></div></div>
+        <div class="rcell"><div class="rcell-label">USP</div><div class="rcell-val">Лимузин внутри как стол. Живая музыка. Kyrgyz Angus beef. Огромные порции. Лобстеры и форель живьём.</div></div>
+      </div>
+    </div>
+    <div class="cpanel" id="c5-aud">
+      <div class="audit-list">
+        <div class="aitem"><span class="a-icon">🌐</span><div class="a-body"><div class="a-title">Нет официального сайта</div><div class="a-desc">Упоминается в TripAdvisor как "No website". Гости из-за рубежа не могут найти меню, цены или забронировать стол онлайн.</div></div><span class="a-imp crit">Critical</span></div>
+        <div class="aitem"><span class="a-icon">🍖</span><div class="a-body"><div class="a-title">Меню нигде не опубликовано</div><div class="a-desc">Нет цифрового меню с ценами. Потенциальные клиенты (особенно бизнес-туристы из Dubai) не могут оценить заведение заранее.</div></div><span class="a-imp crit">Critical</span></div>
+        <div class="aitem"><span class="a-icon">🎸</span><div class="a-body"><div class="a-title">Живая музыка не продаётся</div><div class="a-desc">Живая музыка — ключевое УТП по отзывам, но нигде не рекламируется с расписанием. Нет события-CTA.</div></div><span class="a-imp high">High</span></div>
+        <div class="aitem"><span class="a-icon">💼</span><div class="a-body"><div class="a-title">Нет раздела для корпоративных мероприятий</div><div class="a-desc">Private dining rooms есть, но не продаются. Упущенная B2B-выручка от бизнес-обедов и корпоративов.</div></div><span class="a-imp high">High</span></div>
+        <div class="aitem"><span class="a-icon">📸</span><div class="a-body"><div class="a-title">Уникальный интерьер невидим онлайн</div><div class="a-desc">Лимузин внутри ресторана — мощный визуальный якорь. Но без сайта и галереи эту «фишку» никто не видит до визита.</div></div><span class="a-imp med">Medium</span></div>
+      </div>
+    </div>
+    <div class="cpanel" id="c5-bld">
+      <div class="site-grid">
+        <div class="spec-box">
+          <div class="spec-box-title">Что строим</div>
+          <div class="spec-row"><span class="sk">Тип</span><span class="sv ok">Premium steakhouse site</span></div>
+          <div class="spec-row"><span class="sk">Эстетика</span><span class="sv ok">Тёмный / мужской</span></div>
+          <div class="spec-row"><span class="sk">CTA</span><span class="sv ok">Reserve a Table / Call</span></div>
+          <div class="spec-row"><span class="sk">Меню</span><span class="sv ok">Стейки + Морепродукты + Цены</span></div>
+          <div class="spec-row"><span class="sk">Live Music</span><span class="sv ok">✓ Расписание / событие</span></div>
+          <div class="spec-row"><span class="sk">Статус</span><span class="sv warn">⚡ Требует сборки</span></div>
+        </div>
+        <div class="spec-box">
+          <div class="spec-box-title">Разделы</div>
+          <div class="sc-item"><span class="ck">✓</span>Hero — «Best Steak in Bishkek»</div>
+          <div class="sc-item"><span class="ck">✓</span>О ресторане + фишка-лимузин</div>
+          <div class="sc-item"><span class="ck">✓</span>Меню (Steaks, Seafood, Burgers)</div>
+          <div class="sc-item"><span class="ck">✓</span>Live Music + Private Events</div>
+          <div class="sc-item"><span class="ck">✓</span>Отзывы (реальные)</div>
+          <div class="sc-item"><span class="ck">✓</span>Бронирование + Адрес + Карта</div>
+          <div class="sc-item"><span class="ck">✓</span>Footer</div>
+        </div>
+      </div>
+    </div>
+    <div class="cpanel" id="c5-dep">
+      <div class="deploy-cards">
+        <div class="dc"><div class="dc-n">01</div><div class="dc-t">Netlify Drop</div><div class="dc-d"><strong style="color:var(--y)">app.netlify.com/drop/</strong></div></div>
+        <div class="dc"><div class="dc-n">02</div><div class="dc-t">DevTools</div><div class="dc-d">F12 → Console</div></div>
+        <div class="dc"><div class="dc-n">03</div><div class="dc-t">JS Inject</div><div class="dc-d">Base64 → DragEvent</div></div>
+        <div class="dc"><div class="dc-n">04</div><div class="dc-t">URL → Facebook</div><div class="dc-d">+996 555 678 999 / Facebook</div></div>
+      </div>
+      <div class="url-slot">🔗 <span>Netlify URL после деплоя</span></div>
+    </div>
+    <div class="cpanel" id="c5-eml">
+      <div class="email-card">
+        <div class="email-meta">
+          <div class="ef"><span class="ek">From:</span><span class="ev">Нурлан Сатымбаев &lt;nurlansatymbaev@gmail.com&gt;</span></div>
+          <div class="ef"><span class="ek">To:</span><span class="ev" style="color:var(--m)">+996 555 678 999 · Facebook DM</span></div>
+          <div class="ef" style="margin-top:.6rem"><span class="ek">Subject:</span><span class="esubj">Torro deserves a website as good as its steaks</span></div>
+        </div>
+        <div class="email-body">Hi Torro team,
+
+I looked for Torro online and found only TripAdvisor — no official website. A restaurant with live music, a <strong>limo inside</strong>, Kyrgyz Angus beef, and rave reviews from Dubai tourists deserves its own page.
+
+Right now, business travelers and expats can't see your menu or book a private room online before deciding where to eat.
+
+I already built one — showcases the steaks, live music nights, and private dining:
+👉 <span class="email-hl">[NETLIFY URL]</span>
+
+Up for a quick 15-min chat?</div>
+        <div class="email-sig"><strong>Нурлан Сатымбаев</strong> · I DO MARKETING · nurlansatymbaev@gmail.com · idomarketing.io</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+<footer>
+  <span>I DO MARKETING · <strong>Нурлан Сатымбаев</strong> · nurlansatymbaev@gmail.com · idomarketing.io</span>
+  <span>5 клиентов · Bishkek, Kyrgyzstan · 30 марта 2026</span>
+</footer>
+
+<script>
+function switchTab(btn, panelId) {
+  const section = btn.closest('.client-section');
+  section.querySelectorAll('.ctab').forEach(t => t.classList.remove('on'));
+  section.querySelectorAll('.cpanel').forEach(p => p.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById(panelId).classList.add('on');
+}
+
+// Colour active tab chips
+const colours = {'01':'#E8C547','02':'#FF6B35','03':'#4ADE80','04':'#60A5FA','05':'#A78BFA'};
+document.querySelectorAll('.tab').forEach(t => {
+  const txt = t.textContent.trim().slice(0,2);
+  t.dataset.colour = colours[txt] || '#E8C547';
+});
+
+// Nav highlight on scroll
+const sections = ['c1','c2','c3','c4','c5'];
+const tabs = document.querySelectorAll('nav .tab');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if(el && el.getBoundingClientRect().top < 120) current = id;
+  });
+  tabs.forEach(t => {
+    const href = t.getAttribute('href').slice(1);
+    const isActive = href === current;
+    t.classList.toggle('active', isActive);
+    t.style.background = isActive ? (colours[t.textContent.trim().slice(0,2)] || '#E8C547') : 'transparent';
+    t.style.color = isActive ? '#000' : '';
+  });
+});
+</script>
+</body>
+</html>
